@@ -1,0 +1,4 @@
+:HL["/nextjs-ticket-dashboard/_next/static/chunks/0cb0ljrs7a4_s.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"EdnJrWyFr8wq6x2PGhCFs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
