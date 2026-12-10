@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Ticket Dashboard
 
-## Getting Started
+A support ticket dashboard built with **Next.js (App Router, TypeScript)** — a
+rebuild of the ticket dashboard for my Node.js Ticket API project, done to get
+hands-on with Next.js.
 
-First, run the development server:
+## What it does
+
+- **Dashboard (`/`)** — triage statistics (total, open, in progress, waiting
+  on customer, resolved/closed, SLA breaches, critical & unresolved) and a
+  ticket table sorted by triage score (priority + SLA breach + status).
+- **Status filter + search** — client-side filtering by ticket status and
+  free-text search over id, customer, subject and category.
+- **Ticket detail pages (`/tickets/[id]`)** — one statically generated page
+  per ticket with full fields and its triage score.
+- **API route (`/api/tickets`)** — a statically rendered Route Handler
+  (`export const dynamic = "force-static"`) returning the ticket list as JSON.
+
+## Data
+
+All 12 tickets are the **synthetic seed tickets** from my Node.js Ticket API
+project ([github.com/Praveens0310/nodejs-ticket-api](https://github.com/Praveens0310/nodejs-ticket-api)).
+Fictional customers and subjects, labelled synthetic in the UI. No real
+customer data is used anywhere.
+
+## Tech used
+
+Next.js 16 (App Router), TypeScript, React 19, plain CSS only (no Tailwind,
+no CSS frameworks). No cloud services, no Docker, no Kubernetes.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (static export to ./out)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app uses `output: "export"` and is deployed as a static site on
+**GitHub Pages** (project pages are served under `/nextjs-ticket-dashboard`,
+so the Pages build runs with
+`NEXT_PUBLIC_BASE_PATH=/nextjs-ticket-dashboard`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Vercel deployment was not used: no Vercel account is connected to this
+workspace, and connecting one needs an interactive sign-in. The app is
+written so it also runs on Vercel unchanged (drop the `output: "export"`
+setting and the base path).
 
-## Learn More
+## What this does NOT claim
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No real client or support work: the tickets are synthetic demo data.
+- No Tailwind, no AWS, no Docker/Kubernetes, no backend database — the data
+  is a static JSON seed file, and the API route serves that same seed data.

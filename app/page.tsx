@@ -1,69 +1,59 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { getTicketStats, sortByTriage, tickets } from "@/lib/tickets";
+import TicketTable from "@/components/TicketTable";
 
 export default function Home() {
+  const stats = getTicketStats();
+  const sorted = sortByTriage(tickets);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="intro">
+        <h1>Support Ticket Dashboard</h1>
+        <p>
+          A Next.js (App Router, TypeScript) rebuild of the ticket dashboard
+          for Praveen&apos;s Node.js Ticket API. Tickets are the project&apos;s
+          12 synthetic seed tickets, ranked by a triage score (priority,
+          SLA breach, status). Data is also available as JSON at{" "}
+          <a href="/api/tickets">/api/tickets</a>.
+        </p>
+        <p className="note">
+          Demo data only — all customers, subjects and assignees are
+          synthetic.
+        </p>
+      </section>
+
+      <section className="stats" aria-label="Ticket statistics">
+        <div className="stat-card">
+          <span className="stat-value">{stats.total}</span>
+          <span className="stat-label">Total tickets</span>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="stat-card">
+          <span className="stat-value">{stats.open}</span>
+          <span className="stat-label">Open</span>
         </div>
-      </main>
-    </div>
+        <div className="stat-card">
+          <span className="stat-value">{stats.inProgress}</span>
+          <span className="stat-label">In progress</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-value">{stats.waitingOnCustomer}</span>
+          <span className="stat-label">Waiting on customer</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-value">{stats.resolved + stats.closed}</span>
+          <span className="stat-label">Resolved / closed</span>
+        </div>
+        <div className="stat-card alert">
+          <span className="stat-value">{stats.slaBreached}</span>
+          <span className="stat-label">SLA breached</span>
+        </div>
+        <div className="stat-card alert">
+          <span className="stat-value">{stats.criticalOpen}</span>
+          <span className="stat-label">Critical &amp; unresolved</span>
+        </div>
+      </section>
+
+      <TicketTable tickets={sorted} />
+    </>
   );
 }
